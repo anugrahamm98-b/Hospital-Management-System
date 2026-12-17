@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Patient | CarePlus</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #24364b;
+        }
+
+        .topbar {
+            background: #123b68;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .topbar h2 { margin: 0; }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h1 { color: #123b68; }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dfeb;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .full-width { grid-column: 1 / -1; }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .btn-save {
+            background: #1769aa;
+            color: white;
+        }
+
+        .btn-cancel {
+            background: #e6f1ff;
+            color: #145b9a;
+            margin-left: 8px;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin: 15px 0;
+        }
+
+        .error {
+            background: #feecec;
+            color: #b42318;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #123b68;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>CarePlus | Edit Patient</h2>
+    <a href="{{ url_for('patient_management') }}">Back to Patients</a>
+</header>
+
+<main class="container">
+    <section class="card">
+
+        <h1>Edit Patient Details</h1>
+        <p>Update the information for Patient ID: {{ patient.patient_id }}</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('edit_patient', patient_id=patient.patient_id) }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>First Name *</label>
+                    <input type="text" name="first_name"
+                           value="{{ patient.first_name or '' }}" required>
+                </div>
+
+                <div>
+                    <label>Last Name *</label>
+                    <input type="text" name="last_name"
+                           value="{{ patient.last_name or '' }}" required>
+                </div>
+
+                <div>
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth"
+                           value="{{ patient.date_of_birth.strftime('%Y-%m-%d') if patient.date_of_birth else '' }}">
+                </div>
+
+                <div>
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">Select gender</option>
+                        <option value="Male" {% if patient.gender == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if patient.gender == 'Female' %}selected{% endif %}>Female</option>
+                        <option value="Other" {% if patient.gender == 'Other' %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone"
+                           value="{{ patient.phone or '' }}" required>
+                </div>
+
+                <div>
+                    <label>Email</label>
+                    <input type="email" name="email"
+                           value="{{ patient.email or '' }}">
+                </div>
+
+                <div class="full-width">
+                    <label>Address</label>
+                    <input type="text" name="address"
+                           value="{{ patient.address or '' }}">
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-save">
+                Update Patient
+            </button>
+
+            <a href="{{ url_for('patient_management') }}"
+               class="btn btn-cancel">
+                Cancel
+            </a>
+
+        </form>
+    </section>
+</main>
+
+<footer class="footer">
+    CarePlus Hospital Management System
+</footer>
+
+</body>
+</html>

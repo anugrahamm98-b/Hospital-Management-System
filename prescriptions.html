@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prescription Management | CarePlus Hospital</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background: #f1f5f9; color: #1e293b; }
+        header { background: #087f8c; color: white; padding: 20px 5%; }
+        .container { max-width: 1150px; margin: 30px auto; padding: 20px; }
+        .panel { background: white; padding: 25px; border-radius: 12px;
+                 margin-bottom: 25px; box-shadow: 0 3px 12px #0000000d; }
+        h2 { color: #087f8c; margin-top: 0; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        label { display: block; font-weight: bold; margin-bottom: 7px; }
+        input, select, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1;
+                                  border-radius: 6px; margin-bottom: 15px; }
+        textarea { min-height: 85px; resize: vertical; }
+        button { background: #087f8c; color: white; border: 0; padding: 12px 22px;
+                 border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #066873; }
+        .back { color: white; text-decoration: none; float: right; }
+        .message { padding: 12px; margin-bottom: 12px; border-radius: 6px; background: #e0f2fe; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; min-width: 850px; border-collapse: collapse; }
+        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #e8f5f6; color: #075e68; }
+        .empty { color: #64748b; padding: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <strong>CarePlus Hospital | Prescription Management</strong>
+    {% if session.get('staff_id') %}
+        <a class="back" href="{{ url_for('staff_dashboard') }}">Back to Dashboard</a>
+    {% elif session.get('doctor_id') %}
+        <a class="back" href="{{ url_for('doctor_dashboard') }}">Back to Dashboard</a>
+    {% else %}
+        <a class="back" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    {% endif %}
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>Add New Prescription</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        
+<form method="POST">
+    <div class="form-grid">
+
+        <!-- PATIENT SEARCH -->
+        <div>
+            <label>Search Patient by Name or ID</label>
+
+            <div style="display:flex; gap:8px;">
+                <input type="text"
+                       id="prescriptionPatientSearch"
+                       placeholder="Type patient name or ID..."
+                       style="margin-bottom:0;">
+
+                <button type="button"
+                        onclick="clearPrescriptionPatientSearch()"
+                        style="margin-top:0;">
+                    Clear
+                </button>
+            </div>
+
+            <label>Patient *</label>
+
+            <select name="patient_id"
+                    id="prescriptionPatientSelect"
+                    required>
+                <option value="">Select Patient</option>
+
+                {% for patient in patients %}
+                <option value="{{ patient.patient_id }}">
+                    {{ patient.first_name }} {{ patient.last_name }}
+                    (ID: {{ patient.patient_id }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- DOCTOR SEARCH -->
+        {% if not session.get('doctor_id') %}
+        <div>
+            <label>Search Doctor by Name or ID</label>
+
+            <div style="display:flex; gap:8px;">
+                <input type="text"
+                       id="prescriptionDoctorSearch"
+                       placeholder="Type doctor name or ID..."
+                       style="margin-bottom:0;">
+
+                <button type="button"
+                        onclick="clearPrescriptionDoctorSearch()"
+                        style="margin-top:0;">
+                    Clear
+                </button>
+            </div>
+
+            <label>Doctor *</label>
+
+            <select name="doctor_id"
+                    id="prescriptionDoctorSelect"
+                    required>
+                <option value="">Select Doctor</option>
+
+                {% for doctor in doctors %}
+                <option value="{{ doctor.doctor_id }}">
+                    Dr. {{ doctor.first_name }} {{ doctor.last_name }}
+                    - {{ doctor.specialization }}
+                    (ID: {{ doctor.doctor_id }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        {% endif %}
+
+        <!-- MEDICINE DETAILS -->
+        <div>
+            <label>Medicine Name *</label>
+            <input type="text" name="medicine_name" required>
+        </div>
+
+        <div>
+            <label>Dosage</label>
+            <input type="text" name="dosage" placeholder="e.g. 500 mg">
+        </div>
+
+        <div>
+            <label>Frequency</label>
+            <input type="text" name="frequency" placeholder="e.g. Twice daily">
+        </div>
+
+        <div>
+            <label>Duration</label>
+            <input type="text" name="duration" placeholder="e.g. 5 days">
+        </div>
+
+        <div>
+            <label>Prescription Date *</label>
+            <input type="date" name="prescription_date" required>
+        </div>
+
+    </div>
+
+    <label>Instructions</label>
+    <textarea name="instructions"
+              placeholder="Enter medicine instructions"></textarea>
+
+    <button type="submit">Save Prescription</button>
+</form>
+
+    </section>
+
+    <section class="panel">
+        <h2>Prescription Records</h2>
+
+        {% if prescriptions %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Medicine</th>
+                        <th>Dosage</th>
+                        <th>Frequency</th>
+                        <th>Duration</th>
+                        <th>Date</th>
+                        <th>Instructions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in prescriptions %}
+                    <tr>
+                        <td>{{ item.prescription_id }}</td>
+                        <td>{{ item.patient_first_name }} {{ item.patient_last_name }}</td>
+                        <td>Dr. {{ item.doctor_first_name }} {{ item.doctor_last_name }}</td>
+                        <td>{{ item.medicine_name }}</td>
+                        <td>{{ item.dosage or '-' }}</td>
+                        <td>{{ item.frequency or '-' }}</td>
+                        <td>{{ item.duration or '-' }}</td>
+                        <td>{{ item.prescription_date }}</td>
+                        <td>{{ item.instructions or '-' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty">No prescription records found.</div>
+        {% endif %}
+    </section>
+
+</main>
+
+<script>
+// PATIENT SEARCH
+const patientSearch = document.getElementById("prescriptionPatientSearch");
+const patientSelect = document.getElementById("prescriptionPatientSelect");
+
+if (patientSearch && patientSelect) {
+    const originalPatientOptions =
+        Array.from(patientSelect.options).slice(1);
+
+    function filterPatients() {
+        const value = patientSearch.value.toLowerCase().trim();
+
+        patientSelect.innerHTML =
+            '<option value="">Select Patient</option>';
+
+        originalPatientOptions.forEach(option => {
+            if (option.textContent.toLowerCase().includes(value)) {
+                patientSelect.appendChild(option.cloneNode(true));
+            }
+        });
+    }
+
+    patientSearch.addEventListener("input", filterPatients);
+
+    function clearPrescriptionPatientSearch() {
+        patientSearch.value = "";
+        filterPatients();
+        patientSelect.value = "";
+    }
+}
+
+// DOCTOR SEARCH
+const doctorSearch = document.getElementById("prescriptionDoctorSearch");
+const doctorSelect = document.getElementById("prescriptionDoctorSelect");
+
+if (doctorSearch && doctorSelect) {
+    const originalDoctorOptions =
+        Array.from(doctorSelect.options).slice(1);
+
+    function filterDoctors() {
+        const value = doctorSearch.value.toLowerCase().trim();
+
+        doctorSelect.innerHTML =
+            '<option value="">Select Doctor</option>';
+
+        originalDoctorOptions.forEach(option => {
+            if (option.textContent.toLowerCase().includes(value)) {
+                doctorSelect.appendChild(option.cloneNode(true));
+            }
+        });
+    }
+
+    doctorSearch.addEventListener("input", filterDoctors);
+
+    function clearPrescriptionDoctorSearch() {
+        doctorSearch.value = "";
+        filterDoctors();
+        doctorSelect.value = "";
+    }
+}
+</script>
+
+</body>
+</html>

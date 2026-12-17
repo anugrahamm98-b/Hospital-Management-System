@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | CarePlus</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <div class="login-container">
+
+        <div class="login-image">
+            <img
+                src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=85"
+                alt="Hospital administration team">
+
+            <div class="image-overlay">
+                <h2>Admin Portal</h2>
+                <p>Manage hospital operations with confidence.</p>
+            </div>
+        </div>
+
+        <div class="login-form-section">
+
+            <a href="/" class="back-link">← Back to Home</a>
+
+            <div class="login-icon">✚</div>
+
+            <h1>Admin Login</h1>
+
+            <p class="login-description">
+                Welcome back! Please enter your administrator details.
+            </p>
+
+            {% if error %}
+                <p style="color: red; margin-bottom: 15px;">
+                    {{ error }}
+                </p>
+            {% endif %}
+
+            <form action="{{ url_for('admin_login') }}" method="POST">
+
+                <label for="username">Admin Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required>
+
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+
+                <button type="submit" class="login-submit">
+                    Login to Admin Dashboard
+                </button>
+
+            </form>
+
+            <p class="login-footer">
+                CarePlus Hospital Management System
+            </p>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

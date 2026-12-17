@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management | CarePlus</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #24364b;
+        }
+
+        .topbar {
+            background: #123b68;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .topbar h2 {
+            margin: 0;
+        }
+
+        .topbar a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        .container {
+            max-width: 1450px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .page-heading h1 {
+            color: #123b68;
+            margin-bottom: 5px;
+        }
+
+        .page-heading p {
+            color: #64748b;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin: 25px 0;
+            max-width: 300px;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 15px;
+        }
+
+        .stat-card h1 {
+            color: #123b68;
+            font-size: 35px;
+            margin: 8px 0;
+        }
+
+        .main-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .main-card h2 {
+            color: #123b68;
+            margin-top: 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dfeb;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .btn {
+            display: inline-block;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #1769aa;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0e4f85;
+        }
+
+        .btn-edit {
+            background: #e6f1ff;
+            color: #145b9a;
+        }
+
+        .btn-delete {
+            background: #feecec;
+            color: #c62828;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #d5dfeb;
+            border-radius: 7px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e8edf4;
+            font-size: 13px;
+        }
+
+        th {
+            background: #edf4fb;
+            color: #123b68;
+        }
+
+        tr:hover {
+            background: #f8fbff;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            align-items: center;
+        }
+
+        .actions form {
+            margin: 0;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin: 15px 0;
+        }
+
+        .success {
+            background: #e5f7ec;
+            color: #18733a;
+        }
+
+        .error {
+            background: #feecec;
+            color: #b42318;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            background: #123b68;
+            color: white;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+
+            .search-form {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <h2>CarePlus | Patient Management</h2>
+
+    <nav>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="page-heading">
+        <div>
+            <h1>Patient Management</h1>
+            <p>Manage and maintain hospital patient records.</p>
+        </div>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="stat-card">
+        <h3>Total Registered Patients</h3>
+        <h1>{{ total_patients }}</h1>
+        <p>Patients registered in CarePlus Hospital</p>
+    </section>
+
+    <section class="main-card">
+        <h2>Register New Patient</h2>
+
+        <form method="POST"
+              action="{{ url_for('patient_management') }}">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" name="first_name"
+                           placeholder="Enter first name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" name="last_name"
+                           placeholder="Enter last name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date of Birth</label>
+                    <input type="date" name="date_of_birth">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select name="gender">
+                        <option value="">Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" name="phone"
+                           placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email"
+                           placeholder="Enter email address">
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Address</label>
+                    <input type="text" name="address"
+                           placeholder="Enter patient address">
+                </div>
+
+            </div>
+
+            <br>
+            <button type="submit" class="btn btn-primary">
+                + Add Patient
+            </button>
+
+        </form>
+    </section>
+
+    <section class="main-card">
+
+        <h2>Patient Records</h2>
+
+        <form method="GET"
+              action="{{ url_for('patient_management') }}"
+              class="search-form">
+
+            <input type="text"
+                   name="search"
+                   value="{{ search }}"
+                   placeholder="Search by patient ID, name, phone or email">
+
+            <button type="submit" class="btn btn-primary">
+                Search
+            </button>
+
+            <a href="{{ url_for('patient_management') }}"
+               class="btn btn-edit">
+                Reset
+            </a>
+        </form>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient ID</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td>{{ patient.patient_id }}</td>
+                        <td>{{ patient.first_name }}</td>
+                        <td>{{ patient.last_name }}</td>
+                        <td>{{ patient.date_of_birth or '-' }}</td>
+                        <td>{{ patient.gender or '-' }}</td>
+                        <td>{{ patient.phone }}</td>
+                        <td>{{ patient.email or '-' }}</td>
+                        <td>{{ patient.address or '-' }}</td>
+
+                        <td>
+                            <div class="actions">
+
+                                <a class="btn btn-edit"
+                                   href="{{ url_for('edit_patient', patient_id=patient.patient_id) }}">
+                                    Edit
+                                </a>
+
+                                <form method="POST"
+                                      action="{{ url_for('delete_patient', patient_id=patient.patient_id) }}"
+                                      onsubmit="return confirm('Are you sure you want to delete this patient?');">
+
+                                    <button type="submit"
+                                            class="btn btn-delete">
+                                        Delete
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="9" style="text-align:center;">
+                            No patient records found.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+        <p style="margin-top:20px;color:#64748b;">
+            Showing {{ patients|length }} matching patient records.
+        </p>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    CarePlus Hospital Management System
+</footer>
+
+</body>
+</html>

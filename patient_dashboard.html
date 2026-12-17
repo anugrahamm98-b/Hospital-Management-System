@@ -1,0 +1,411 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard | CarePlus Hospital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Additional patient dashboard sections */
+        .patient-data-card {
+            background: #fff;
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 5px 18px rgba(30, 60, 90, 0.06);
+            overflow-x: auto;
+        }
+
+        .patient-data-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .patient-data-table th,
+        .patient-data-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e8eef3;
+        }
+
+        .patient-data-table th {
+            color: #176b83;
+            background: #f0f8fa;
+        }
+
+        .patient-data-table td {
+            color: #34495e;
+        }
+
+        .patient-empty {
+            background: #fff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 14px;
+            color: #718096;
+        }
+
+        .patient-empty h3 {
+            color: #174568;
+            margin-bottom: 8px;
+        }
+
+        .report-file-name {
+            color: #176b83;
+            font-weight: 600;
+        }
+
+        .bill-paid {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .bill-pending {
+            color: #d97706;
+            font-weight: bold;
+        }
+
+        .bill-partial {
+            color: #2563eb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body class="patient-dashboard">
+
+<header class="patient-header">
+    <div class="patient-brand">
+        <span class="brand-icon">✚</span>
+        <div>
+            <h2>CarePlus Hospital</h2>
+            <small>Patient Portal</small>
+        </div>
+    </div>
+
+    <a class="patient-logout"
+       href="{{ url_for('patient_logout') }}">Logout</a>
+</header>
+
+<main class="patient-main">
+
+    <!-- WELCOME -->
+    <section class="patient-welcome">
+        <div>
+            <p class="welcome-label">PATIENT PORTAL</p>
+            <h1>Welcome, {% if patient %}{{ patient.first_name }}{% endif %}!</h1>
+            <p>Manage your health information and appointments in one place.</p>
+        </div>
+        <div class="welcome-icon">♡</div>
+    </section>
+
+    <!-- PROFILE -->
+    {% if patient %}
+    <section class="patient-section">
+        <div class="section-heading">
+            <div>
+                <h2>My Profile</h2>
+                <p>Your registered patient information</p>
+            </div>
+            <span class="profile-tag">Patient</span>
+        </div>
+
+        <div class="patient-profile-card">
+            <div class="profile-avatar">
+                {{ patient.first_name[0] | upper }}
+            </div>
+
+            <div class="profile-information">
+                <h3>{{ patient.first_name }} {{ patient.last_name }}</h3>
+                <p>Patient ID: #{{ patient.patient_id }}</p>
+            </div>
+
+            <div class="profile-details">
+                <div class="detail-item">
+                    <span>Phone Number</span>
+                    <strong>{{ patient.phone or 'Not provided' }}</strong>
+                </div>
+
+                <div class="detail-item">
+                    <span>Email Address</span>
+                    <strong>{{ patient.email or 'Not provided' }}</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- APPOINTMENTS -->
+    <section class="patient-section">
+        <div class="section-heading">
+            <div>
+                <h2>My Appointments</h2>
+                <p>View your scheduled hospital appointments</p>
+            </div>
+            <span class="appointment-count">
+                {{ appointments|length }} Appointments
+            </span>
+        </div>
+
+        {% if appointments %}
+        <div class="appointment-table-wrapper">
+            <table class="patient-appointment-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>#{{ appointment.appointment_id }}</td>
+                        <td>
+                            Dr. {{ appointment.doctor_first_name }}
+                            {{ appointment.doctor_last_name }}
+                        </td>
+                        <td>{{ appointment.specialization }}</td>
+                        <td>{{ appointment.appointment_date }}</td>
+                        <td>{{ appointment.appointment_time }}</td>
+                        <td>{{ appointment.reason or 'N/A' }}</td>
+                        <td>
+                            <span class="appointment-status">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="no-appointments">
+            <div class="empty-icon">▦</div>
+            <h3>No Appointments Yet</h3>
+            <p>You don't have any appointments scheduled at the moment.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- LAB RESULTS -->
+    <section class="patient-section">
+        <div class="section-heading">
+            <div>
+                <h2>My Lab Results</h2>
+                <p>View your laboratory test reports</p>
+            </div>
+            <span class="appointment-count">
+                {{ lab_reports|length }} Reports
+            </span>
+        </div>
+
+        {% if lab_reports %}
+        <div class="patient-data-card">
+            <table class="patient-data-table">
+                <thead>
+                    <tr>
+                        <th>Test Name</th>
+                        <th>Test Date</th>
+                        <th>Result Summary</th>
+                        <th>Report File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in lab_reports %}
+                    <tr>
+                        <td>{{ report.test_name }}</td>
+                        <td>{{ report.test_date }}</td>
+                        <td>{{ report.result_summary or 'Not available' }}</td>
+                        <td>
+                            {% if report.report_file %}
+                                <span class="report-file-name">
+                                    {{ report.report_file.split('/')[-1].split('\\')[-1] }}
+                                </span>
+                            {% else %}
+                                Not uploaded
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="patient-empty">
+            <h3>No Lab Reports Available</h3>
+            <p>Your laboratory reports will appear here when uploaded by hospital staff.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- SCAN RESULTS -->
+    <section class="patient-section">
+        <div class="section-heading">
+            <div>
+                <h2>My Scan Results</h2>
+                <p>View your medical scanning reports</p>
+            </div>
+            <span class="appointment-count">
+                {{ scan_reports|length }} Reports
+            </span>
+        </div>
+
+        {% if scan_reports %}
+        <div class="patient-data-card">
+            <table class="patient-data-table">
+                <thead>
+                    <tr>
+                        <th>Scan Type</th>
+                        <th>Scan Date</th>
+                        <th>Result Summary</th>
+                        <th>Report File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for scan in scan_reports %}
+                    <tr>
+                        <td>{{ scan.scan_type }}</td>
+                        <td>{{ scan.scan_date }}</td>
+                        <td>{{ scan.result_summary or 'Not available' }}</td>
+                        <td>
+                            {% if scan.report_file %}
+                                <span class="report-file-name">
+                                    {{ scan.report_file.split('/')[-1].split('\\')[-1] }}
+                                </span>
+                            {% else %}
+                                Not uploaded
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="patient-empty">
+            <h3>No Scan Reports Available</h3>
+            <p>Your scan reports will appear here when uploaded by hospital staff.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- BILLS -->
+    <section class="patient-section">
+        <div class="section-heading">
+            <div>
+                <h2>My Bills</h2>
+                <p>View your hospital billing information</p>
+            </div>
+            <span class="appointment-count">
+                {{ bills|length }} Bills
+            </span>
+        </div>
+
+        {% if bills %}
+        <div class="patient-data-card">
+            <table class="patient-data-table">
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Date</th>
+                        <th>Description</th>
+                        <th>Total Amount</th>
+                        <th>Payment Status</th>
+                        <th>Payment Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for bill in bills %}
+                    <tr>
+                        <td>#{{ bill.bill_id }}</td>
+                        <td>{{ bill.bill_date }}</td>
+                        <td>{{ bill.description or 'Hospital Charges' }}</td>
+                        <td>₹{{ bill.total_amount }}</td>
+                        <td>
+                            {% if bill.payment_status == 'Paid' %}
+                                <span class="bill-paid">Paid</span>
+                            {% elif bill.payment_status == 'Partially Paid' %}
+                                <span class="bill-partial">Partially Paid</span>
+                            {% else %}
+                                <span class="bill-pending">{{ bill.payment_status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ bill.payment_date or 'Not paid' }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="patient-empty">
+            <h3>No Bills Available</h3>
+            <p>Your hospital bills will appear here when generated.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- PRESCRIPTIONS -->
+    <section class="patient-section">
+        <div class="section-heading">
+            <div>
+                <h2>My Prescriptions</h2>
+                <p>View medicines prescribed by your doctors</p>
+            </div>
+            <span class="appointment-count">
+                {{ prescriptions|length }} Prescriptions
+            </span>
+        </div>
+
+        {% if prescriptions %}
+        <div class="patient-data-card">
+            <table class="patient-data-table">
+                <thead>
+                    <tr>
+                        <th>Medicine</th>
+                        <th>Dosage</th>
+                        <th>Frequency</th>
+                        <th>Duration</th>
+                        <th>Instructions</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for prescription in prescriptions %}
+                    <tr>
+                        <td>{{ prescription.medicine_name }}</td>
+                        <td>{{ prescription.dosage or 'N/A' }}</td>
+                        <td>{{ prescription.frequency or 'N/A' }}</td>
+                        <td>{{ prescription.duration or 'N/A' }}</td>
+                        <td>{{ prescription.instructions or 'No instructions' }}</td>
+                        <td>{{ prescription.prescription_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="patient-empty">
+            <h3>No Prescriptions Available</h3>
+            <p>Your prescriptions will appear here when added by your doctor.</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <footer class="patient-footer">
+        © 2026 CarePlus Hospital. Your health, our priority.
+    </footer>
+
+</main>
+
+</body>
+</html>

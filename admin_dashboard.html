@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CarePlus Hospital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #24364b;
+        }
+
+        .admin-dashboard {
+            min-height: 100vh;
+        }
+
+        .admin-header {
+            background: #123b68;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .admin-header h2 {
+            margin: 0;
+            font-size: 23px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .admin-user {
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            background: white;
+            color: #123b68;
+            padding: 11px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .logout-btn:hover {
+            background: #e5efff;
+        }
+
+        .admin-content {
+            max-width: 1400px;
+            margin: auto;
+            padding: 45px 5%;
+        }
+
+        .welcome-section {
+            margin-bottom: 35px;
+        }
+
+        .welcome-section h1 {
+            color: #123b68;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-section p {
+            color: #64748b;
+        }
+
+        .section-heading {
+            color: #123b68;
+            margin: 35px 0 20px;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .dashboard-card {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #e8edf4;
+            min-height: 190px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+        }
+
+        .dashboard-card h3 {
+            color: #123b68;
+            font-size: 19px;
+            margin: 15px 0 10px;
+        }
+
+        .dashboard-card p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .card-icon {
+            font-size: 30px;
+        }
+
+        .card-link {
+            color: #1769aa !important;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        .coming-soon {
+            color: #9a6b12 !important;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        .dashboard-footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            background: white;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 600px) {
+            .admin-header {
+                align-items: flex-start;
+            }
+
+            .header-right {
+                flex-wrap: wrap;
+            }
+
+            .welcome-section h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-dashboard">
+
+    <!-- HEADER -->
+    <header class="admin-header">
+
+        <h2>✚ CarePlus | Admin Panel</h2>
+
+        <div class="header-right">
+
+            <span class="admin-user">
+                Admin: {{ session.get('admin_username') }}
+            </span>
+
+            <a href="{{ url_for('admin_logout') }}"
+               class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-content">
+
+        <section class="welcome-section">
+
+            <h1>
+                Welcome, {{ session.get('admin_username') }}!
+            </h1>
+
+            <p>
+                Welcome to the CarePlus Hospital Management System.
+                Manage hospital operations from one central dashboard.
+            </p>
+
+        </section>
+
+
+        <h2 class="section-heading">Hospital Management Modules</h2>
+
+
+        <!-- DASHBOARD CARDS -->
+        <section class="dashboard-cards">
+
+
+            <!-- PATIENT MANAGEMENT -->
+            <a href="{{ url_for('patient_management') }}"
+               style="text-decoration:none;color:inherit;">
+
+                <div class="dashboard-card">
+
+                    <div class="card-icon">👥</div>
+
+                    <h3>Patient Management</h3>
+
+                    <p>
+                        Register new patients, view patient records,
+                        update information and manage patient details.
+                    </p>
+
+                    <p class="card-link">
+                        Open Patient Management →
+                    </p>
+
+                </div>
+
+            </a>
+
+
+            
+<!-- DOCTOR MANAGEMENT -->
+<a href="{{ url_for('doctor_management') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">🩺</div>
+
+        <h3>Doctor Management</h3>
+
+        <p>
+            Add new doctors, view doctor records,
+            update information and manage doctor details.
+        </p>
+
+        <p class="card-link">
+            Open Doctor Management →
+        </p>
+
+    </div>
+
+</a>
+
+
+            
+<!-- STAFF MANAGEMENT -->
+<a href="{{ url_for('staff_management') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">👨‍⚕️</div>
+
+        <h3>Staff Management</h3>
+
+        <p>
+            Manage hospital employees, job roles,
+            contact information and staff records.
+        </p>
+
+        <p class="card-link">
+            Open Staff Management →
+        </p>
+
+    </div>
+
+</a>
+
+
+            <!-- DEPARTMENT MANAGEMENT -->
+<a href="{{ url_for('department_management') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="dashboard-card">
+        <div class="card-icon">🏥</div>
+
+        <h3>Department Management</h3>
+
+        <p>
+            Manage hospital departments, department names
+            and locations.
+        </p>
+
+        <p class="card-link">
+            Open Department Management →
+        </p>
+    </div>
+
+</a>
+
+           <!-- APPOINTMENT MANAGEMENT -->
+<a href="{{ url_for('appointment_management') }}"
+   style="text-decoration:none; color:inherit;">
+
+    <div class="dashboard-card">
+
+        <div class="card-icon">📅</div>
+
+        <h3>Appointment Management</h3>
+
+        <p>
+            Schedule new appointments, view patient appointments,
+            update booking details and manage appointment status.
+        </p>
+
+        <p class="card-link">
+            Open Appointment Management →
+        </p>
+
+    </div>
+
+</a>
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+        <p>
+            © 2026 CarePlus Hospital Management System.
+            All Rights Reserved.
+        </p>
+
+        <p>Administration Dashboard</p>
+
+    </footer>
+
+</div>
+
+</body>
+</html>

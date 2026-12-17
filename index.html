@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CarePlus | Hospital Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">✚</span>
+            <div>
+                <h2>CarePlus</h2>
+                <small>Hospital Management System</small>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#about">About</a>
+            <a href="#portals">Login Portals</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="welcome-tag">WELCOME TO CAREPLUS</span>
+
+            <h1>
+                Better Healthcare.<br>
+                Better <span>Management.</span>
+            </h1>
+
+            <p>
+                A smart and reliable hospital management platform
+                designed to simplify healthcare services, improve
+                coordination and manage hospital activities efficiently.
+            </p>
+
+            <a href="#portals" class="hero-btn">
+                Explore Login Portals →
+            </a>
+
+            <div class="hero-features">
+                <span>✓ Efficient Management</span>
+                <span>✓ Secure Access</span>
+                <span>✓ Smart Healthcare</span>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img
+                src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1100&q=85"
+                alt="Modern hospital building">
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+    <section class="about" id="about">
+
+        <div class="section-heading">
+            <span>OUR PLATFORM</span>
+            <h2>Healthcare Management Made Simple</h2>
+            <p>
+                One integrated platform connecting hospital
+                administrators, doctors and staff.
+            </p>
+        </div>
+
+        <div class="about-features">
+
+            <div class="feature">
+                <div class="feature-icon">🏥</div>
+                <h3>Hospital Management</h3>
+                <p>Organise hospital activities in one place.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h3>Secure Access</h3>
+                <p>Separate login access for different roles.</p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📋</div>
+                <h3>Easy Management</h3>
+                <p>Manage patients, doctors and appointments.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Login Portals -->
+    <section class="portals" id="portals">
+
+        <div class="section-heading">
+            <span>ACCESS YOUR ACCOUNT</span>
+            <h2>Choose Your Login Portal</h2>
+            <p>
+                Select your role to access your personalised dashboard.
+            </p>
+        </div>
+
+        <div class="portal-container">
+
+            <!-- Admin -->
+            <div class="portal-card">
+
+                <div class="portal-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=700&q=85"
+                        alt="Hospital administrator">
+                </div>
+
+                <div class="portal-content">
+                    <span class="role-label">MANAGEMENT</span>
+                    <h3>Admin Portal</h3>
+
+                    <p>
+                        Manage doctors, staff, patients,
+                        departments and hospital appointments.
+                    </p>
+
+                    <a href="/admin-login" class="portal-btn">
+                        Login as Admin →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- Doctor -->
+            <div class="portal-card">
+
+                <div class="portal-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=85"
+                        alt="Doctor">
+                </div>
+
+                <div class="portal-content">
+                    <span class="role-label">MEDICAL PROFESSIONAL</span>
+                    <h3>Doctor Portal</h3>
+
+                    <p>
+                        View appointments, access patient
+                        information and manage medical activities.
+                    </p>
+
+                    <a href="/doctor-login" class="portal-btn">
+                        Login as Doctor →
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- Staff -->
+            <div class="portal-card">
+
+                <div class="portal-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=85"
+                        alt="Healthcare staff">
+                </div>
+
+                <div class="portal-content">
+                    <span class="role-label">HOSPITAL OPERATIONS</span>
+                    <h3>Staff Portal</h3>
+
+                    <p>
+                        Register patients, manage appointments
+                        and support daily hospital operations.
+                    </p>
+
+                    <a href="/staff-login" class="portal-btn">
+                        Login as Staff →
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+
+               </div>
+
+
+            <!-- Patient -->
+            <div class="portal-card">
+
+                <div class="portal-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=700&q=85"
+                        alt="Patient healthcare">
+                </div>
+
+                <div class="portal-content">
+
+                    <span class="role-label">PATIENT SERVICES</span>
+
+                    <h3>Patient Portal</h3>
+
+                    <p>
+                        View your appointments, laboratory results,
+                        X-ray, CT, MRI and other scanning reports.
+                    </p>
+
+                    <a href="{{ url_for('patient_login') }}" class="portal-btn">
+                        Login as Patient →
+                    </a>
+
+                    <p class="patient-register-link">
+                        New patient?
+                        <a href="{{ url_for('patient_register') }}">
+                            Register Here
+                        </a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+</section>
+
+    <!-- Footer -->
+    <footer id="contact">
+
+        <div class="footer-logo">
+            <span>✚</span> CarePlus
+        </div>
+
+        <p>
+            Smart Healthcare Management System
+        </p>
+
+        <p class="copyright">
+            © 2026 CarePlus Hospital Management System.
+            All Rights Reserved.
+        </p>
+
+    </footer>
+
+</body>
+</html>

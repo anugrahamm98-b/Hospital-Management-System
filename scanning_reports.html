@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanning Reports | CarePlus Hospital</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background: #f1f5f9; color: #1e293b; }
+        header { background: #087f8c; color: white; padding: 20px 5%; }
+        .container { max-width: 1150px; margin: 30px auto; padding: 20px; }
+        .panel { background: white; padding: 25px; border-radius: 12px;
+                 margin-bottom: 25px; box-shadow: 0 3px 12px #0000000d; }
+        h2 { color: #087f8c; margin-top: 0; }
+        .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        label { display: block; font-weight: bold; margin-bottom: 7px; }
+        input, select, textarea { width: 100%; padding: 11px; border: 1px solid #cbd5e1;
+                                  border-radius: 6px; margin-bottom: 15px; }
+        textarea { min-height: 85px; resize: vertical; }
+        button { background: #087f8c; color: white; border: 0; padding: 12px 22px;
+                 border-radius: 6px; cursor: pointer; font-weight: bold; }
+        button:hover { background: #066873; }
+        .back { color: white; text-decoration: none; float: right; }
+        .message { padding: 12px; margin-bottom: 12px; border-radius: 6px; background: #e0f2fe; }
+        .table-wrapper { overflow-x: auto; }
+        table { width: 100%; min-width: 750px; border-collapse: collapse; }
+        th, td { padding: 13px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #e8f5f6; color: #075e68; }
+        .empty { color: #64748b; padding: 20px; text-align: center; }
+        a.report-link { color: #087f8c; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<header>
+    <strong>CarePlus Hospital | Scanning Reports</strong>
+    {% if session.get('staff_id') %}
+        <a class="back" href="{{ url_for('staff_dashboard') }}">Back to Dashboard</a>
+    {% else %}
+        <a class="back" href="{{ url_for('admin_dashboard') }}">Back to Dashboard</a>
+    {% endif %}
+</header>
+
+<main class="container">
+
+    <section class="panel">
+        <h2>Upload Scanning Report</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-grid">
+                <div>
+                   <label>Search Patient by Name or ID</label>
+
+<div style="display:flex; gap:8px; margin-bottom:10px;">
+    <input type="text"
+           id="scanPatientSearch"
+           placeholder="Type patient name or ID..."
+           style="margin-bottom:0;">
+
+    <button type="button"
+            onclick="clearScanPatientSearch()"
+            style="margin-bottom:0; white-space:nowrap;">
+        Clear
+    </button>
+</div>
+
+<label>Select Patient *</label>
+
+<select name="patient_id" id="scanPatientSelect" required>
+    <option value="">Select Patient</option>
+    {% for patient in patients %}
+    <option value="{{ patient.patient_id }}">
+        {{ patient.first_name }} {{ patient.last_name }}
+        (ID: {{ patient.patient_id }})
+    </option>
+    {% endfor %}
+</select>
+                </div>
+
+                <div>
+                    <label>Scan Type *</label>
+                    <select name="scan_type" required>
+                        <option value="">Select Scan Type</option>
+                        <option value="X-Ray">X-Ray</option>
+                        <option value="CT Scan">CT Scan</option>
+                        <option value="MRI">MRI</option>
+                        <option value="Ultrasound">Ultrasound</option>
+                        <option value="ECG">ECG</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Scan Date *</label>
+                    <input type="date" name="scan_date" required>
+                </div>
+
+                <div>
+                    <label>Report File (PDF / JPG / PNG)</label>
+                    <input type="file" name="report_file" accept=".pdf,.png,.jpg,.jpeg">
+                </div>
+            </div>
+
+            <label>Result Summary</label>
+            <textarea name="result_summary" placeholder="Enter scan result summary"></textarea>
+
+            <button type="submit">Upload Scanning Report</button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Scanning Report Records</h2>
+
+        {% if reports %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Scan ID</th>
+                        <th>Patient</th>
+                        <th>Scan Type</th>
+                        <th>Scan Date</th>
+                        <th>Result Summary</th>
+                        <th>Report File</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>{{ report.scan_id }}</td>
+                        <td>{{ report.first_name }} {{ report.last_name }}</td>
+                        <td>{{ report.scan_type }}</td>
+                        <td>{{ report.scan_date }}</td>
+                        <td>{{ report.result_summary or '-' }}</td>
+                        <td>
+                            {% if report.report_file %}
+                                <a class="report-link"
+                                   href="{{ url_for('download_scan_report', filename=report.report_file) }}"
+                                   target="_blank">View Report</a>
+                            {% else %}
+                                Not uploaded
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            <div class="empty">No scanning reports found.</div>
+        {% endif %}
+    </section>
+
+</main>
+<script>
+    const scanSearch = document.getElementById("scanPatientSearch");
+    const scanSelect = document.getElementById("scanPatientSelect");
+
+    const scanOriginalOptions =
+        Array.from(scanSelect.options).slice(1);
+
+    scanSearch.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase().trim();
+
+        scanSelect.innerHTML =
+            '<option value="">Select Patient</option>';
+
+        scanOriginalOptions.forEach(function(option) {
+            if (option.textContent.toLowerCase().includes(searchValue)) {
+                scanSelect.appendChild(option.cloneNode(true));
+            }
+        });
+    });
+
+    function clearScanPatientSearch() {
+        scanSearch.value = "";
+
+        scanSelect.innerHTML =
+            '<option value="">Select Patient</option>';
+
+        scanOriginalOptions.forEach(function(option) {
+            scanSelect.appendChild(option.cloneNode(true));
+        });
+
+        scanSelect.value = "";
+    }
+</script>
+</body>
+</html>

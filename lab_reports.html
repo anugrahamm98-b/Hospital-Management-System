@@ -1,0 +1,275 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Results Management | CarePlus Hospital</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f7fc;
+            color: #24364b;
+        }
+
+        .lab-container {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .lab-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+
+        h1, h2 {
+            color: #123b68;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 100px;
+        }
+
+        button {
+            margin-top: 18px;
+            padding: 12px 22px;
+            background: #087f8c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #e8f5f6;
+            color: #075e68;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .back-link {
+            color: #1769aa;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 12px;
+            background: #e6f7ed;
+            color: #166534;
+            border-radius: 6px;
+        }
+
+        .view-link {
+            color: #087f8c;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<main class="lab-container">
+
+    {% if session.get('staff_id') %}
+        <a class="back-link"
+           href="{{ url_for('staff_dashboard') }}">
+            ← Back to Staff Dashboard
+        </a>
+    {% else %}
+        <a class="back-link"
+           href="{{ url_for('admin_dashboard') }}">
+            ← Back to Admin Dashboard
+        </a>
+    {% endif %}
+
+    <h1>Lab Results Management</h1>
+    <p>Add and view laboratory reports for hospital patients.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="lab-card">
+        <h2>Add New Lab Report</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+           <label>Search Patient by Name or ID</label>
+
+<div style="display:flex; gap:10px; align-items:center;">
+    <input type="text"
+           id="patientSearch"
+           placeholder="Type patient name or ID..."
+           style="flex:1;">
+
+    <button type="button"
+            onclick="clearPatientSearch()"
+            style="margin-top:0; white-space:nowrap;">
+        Clear
+    </button>
+</div>
+
+<label>Select Patient</label>
+
+<select name="patient_id" id="patientSelect" required>
+
+                <option value="">Choose a patient</option>
+                {% for patient in patients %}
+                    <option value="{{ patient.patient_id }}">
+                        #{{ patient.patient_id }} -
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Test Name</label>
+            <input type="text" name="test_name"
+                   placeholder="Example: Blood Test" required>
+
+            <label>Test Date</label>
+            <input type="date" name="test_date" required>
+
+            <label>Result Summary</label>
+            <textarea name="result_summary"
+                      placeholder="Enter the laboratory result summary"></textarea>
+
+            <label>Upload Lab Report (PDF or Image)</label>
+            <input type="file"
+                   name="report_file"
+                   accept=".pdf,.png,.jpg,.jpeg">
+
+            <button type="submit">Save Lab Report</button>
+
+        </form>
+    </section>
+
+    <section class="lab-card">
+        <h2>Existing Lab Reports</h2>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Patient</th>
+                        <th>Test Name</th>
+                        <th>Test Date</th>
+                        <th>Result Summary</th>
+                        <th>Uploaded File</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>#{{ report.report_id }}</td>
+
+                        <td>
+                            {{ report.first_name }} {{ report.last_name }}
+                            (#{{ report.patient_id }})
+                        </td>
+
+                        <td>{{ report.test_name }}</td>
+                        <td>{{ report.test_date }}</td>
+
+                        <td>
+                            {{ report.result_summary or 'Not available' }}
+                        </td>
+
+                        <td>
+                            {% if report.report_file %}
+                                <a class="view-link"
+                                   href="{{ url_for('download_lab_report', filename=report.report_file) }}"
+                                   target="_blank">
+                                    View Report
+                                </a>
+                            {% else %}
+                                Not uploaded
+                            {% endif %}
+                        </td>
+                    </tr>
+
+                    {% else %}
+                    <tr>
+                        <td colspan="6">
+                            No lab reports have been added yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+ 
+<script>
+    const patientSearch = document.getElementById("patientSearch");
+    const patientSelect = document.getElementById("patientSelect");
+
+    const originalOptions = Array.from(patientSelect.options).slice(1);
+
+    function filterPatients() {
+        const searchValue = patientSearch.value.toLowerCase().trim();
+
+        patientSelect.innerHTML = '<option value="">Choose a patient</option>';
+
+        originalOptions.forEach(function(option) {
+            if (option.textContent.toLowerCase().includes(searchValue)) {
+                patientSelect.appendChild(option.cloneNode(true));
+            }
+        });
+    }
+
+    patientSearch.addEventListener("input", filterPatients);
+
+    function clearPatientSearch() {
+        patientSearch.value = "";
+        filterPatients();
+        patientSelect.value = "";
+    }
+</script>
+</body>
+</html>

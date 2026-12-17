@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Management - CarePlus Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header, .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+        }
+
+        h1, h2 { color: #173b63; }
+
+        label {
+            display: block;
+            margin: 12px 0 6px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+        }
+
+        button {
+            background: #087e8b;
+            color: white;
+            border: none;
+            padding: 11px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        button:hover { background: #05636d; }
+
+        .table-wrap { overflow-x: auto; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf2f8;
+            color: #173b63;
+        }
+
+        .message { padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+        .success { background: #d9f5e4; color: #176b36; }
+        .error { background: #ffe1e1; color: #a21b1b; }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 15px;
+            color: #087e8b;
+            text-decoration: none;
+        }
+
+        .update-form { display: flex; gap: 6px; }
+        .update-form select { min-width: 135px; }
+        .update-form button { margin: 0; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <a class="back-link"
+       href="{{ url_for('staff_dashboard') if session.get('staff_id') else url_for('admin_dashboard') }}">
+        ← Back to Dashboard
+    </a>
+
+    <div class="header">
+        <h1>Billing Management</h1>
+        <p>CarePlus Hospital – Manage patient bills and payments.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="panel">
+        <h2>Create New Bill</h2>
+
+        <form method="POST" action="{{ url_for('billing_management') }}">
+
+           <label>Search Patient by Name or ID</label>
+
+<div style="display:flex; gap:10px; align-items:center;">
+    <input type="text"
+           id="billingPatientSearch"
+           placeholder="Type patient name or ID..."
+           style="flex:1;">
+
+    <button type="button"
+            onclick="clearBillingPatientSearch()"
+            style="margin-top:0;">
+        Clear
+    </button>
+</div>
+
+<label>Select Patient *</label>
+
+<select name="patient_id" id="billingPatientSelect" required>
+    <option value="">Choose Patient</option>
+
+    {% for patient in patients %}
+        <option value="{{ patient.patient_id }}">
+            {{ patient.first_name }} {{ patient.last_name }}
+            (ID: {{ patient.patient_id }})
+        </option>
+    {% endfor %}
+</select>
+
+            <label>Bill Date *</label>
+            <input type="date" name="bill_date" required>
+
+            <label>Description</label>
+            <textarea name="description" rows="3"
+                      placeholder="Enter bill description"></textarea>
+
+            <label>Total Amount (₹) *</label>
+            <input type="number" name="total_amount"
+                   min="0.01" step="0.01" required>
+
+            <label>Payment Status</label>
+            <select name="payment_status">
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+                <option value="Partially Paid">Partially Paid</option>
+            </select>
+
+            <label>Payment Date</label>
+            <input type="date" name="payment_date">
+
+            <button type="submit">Create Bill</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h2>All Patient Bills</h2>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Bill ID</th>
+                        <th>Patient</th>
+                        <th>Bill Date</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Payment Date</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for bill in bills %}
+                    <tr>
+                        <td>{{ bill.bill_id }}</td>
+                        <td>
+                            {{ bill.first_name }} {{ bill.last_name }}
+                            <br>
+                            Patient ID: {{ bill.patient_id }}
+                        </td>
+                        <td>{{ bill.bill_date }}</td>
+                        <td>{{ bill.description or '-' }}</td>
+                        <td>₹{{ "%.2f"|format(bill.total_amount) }}</td>
+                        <td>{{ bill.payment_status }}</td>
+                        <td>{{ bill.payment_date or '-' }}</td>
+                        <td>
+                            <form class="update-form" method="POST"
+                                  action="{{ url_for('update_bill_status', bill_id=bill.bill_id) }}">
+
+                                <select name="payment_status">
+                                    <option value="Pending"
+                                        {% if bill.payment_status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+                                    <option value="Paid"
+                                        {% if bill.payment_status == 'Paid' %}selected{% endif %}>
+                                        Paid
+                                    </option>
+                                    <option value="Partially Paid"
+                                        {% if bill.payment_status == 'Partially Paid' %}selected{% endif %}>
+                                        Partially Paid
+                                    </option>
+                                </select>
+
+                                <button type="submit">Update</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8">No bills available yet.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+<script>
+    const billingSearch = document.getElementById("billingPatientSearch");
+    const billingSelect = document.getElementById("billingPatientSelect");
+
+    const billingOriginalOptions =
+        Array.from(billingSelect.options).slice(1);
+
+    billingSearch.addEventListener("input", function () {
+        const searchValue = this.value.toLowerCase().trim();
+
+        billingSelect.innerHTML =
+            '<option value="">Choose Patient</option>';
+
+        billingOriginalOptions.forEach(function(option) {
+            if (option.textContent.toLowerCase().includes(searchValue)) {
+                billingSelect.appendChild(option.cloneNode(true));
+            }
+        });
+    });
+
+    function clearBillingPatientSearch() {
+        billingSearch.value = "";
+        billingSelect.innerHTML =
+            '<option value="">Choose Patient</option>';
+
+        billingOriginalOptions.forEach(function(option) {
+            billingSelect.appendChild(option.cloneNode(true));
+        });
+
+        billingSelect.value = "";
+    }
+</script>
+</body>
+</html>

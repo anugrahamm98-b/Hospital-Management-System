@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Management | CarePlus Hospital</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .appointment-container {
+            max-width: 1250px;
+            margin: 30px auto;
+            padding: 25px;
+        }
+
+        .appointment-container h1 {
+            color: #173b63;
+            margin-bottom: 8px;
+        }
+
+        .appointment-section {
+            background: white;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .appointment-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .appointment-form label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+        }
+
+        .appointment-form input,
+        .appointment-form select,
+        .appointment-form textarea,
+        .search-form input {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .appointment-form textarea {
+            min-height: 75px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .primary-btn {
+            background: #176b87;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .primary-btn:hover {
+            background: #104d65;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-form input {
+            max-width: 400px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        .appointment-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        .appointment-table th,
+        .appointment-table td {
+            padding: 13px;
+            border-bottom: 1px solid #e5e9ee;
+            text-align: left;
+        }
+
+        .appointment-table th {
+            background: #edf4f8;
+            color: #173b63;
+        }
+
+        .status {
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            background: #e7f1ff;
+            color: #20558b;
+        }
+
+        .flash-message {
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 7px;
+            background: #e5f7e9;
+            color: #17632a;
+        }
+
+        @media (max-width: 650px) {
+            .appointment-form {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="appointment-container">
+
+    <div style="display:flex; justify-content:space-between;
+                align-items:center; flex-wrap:wrap; gap:15px;">
+
+        <div>
+            <h1>Appointment Management</h1>
+            <p>Manage patient appointments at CarePlus Hospital.</p>
+        </div>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           style="background:#123b68; color:white;
+                  padding:12px 18px; border-radius:7px;
+                  text-decoration:none; font-weight:bold;">
+            ← Back to Admin Dashboard
+        </a>
+
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="appointment-section">
+        <h2>Schedule New Appointment</h2>
+
+        <form method="POST" class="appointment-form">
+
+            <div>
+                <label>Select Patient</label>
+                <select name="patient_id" required>
+                    <option value="">Choose Patient</option>
+                    {% for patient in patients %}
+                        <option value="{{ patient.patient_id }}">
+                            {{ patient.first_name }} {{ patient.last_name }}
+                            (ID: {{ patient.patient_id }})
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Select Doctor</label>
+                <select name="doctor_id" required>
+                    <option value="">Choose Doctor</option>
+                    {% for doctor in doctors %}
+                        <option value="{{ doctor.doctor_id }}">
+                            Dr. {{ doctor.first_name }} {{ doctor.last_name }}
+                            - {{ doctor.specialization }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label>Appointment Date</label>
+                <input type="date" name="appointment_date" required>
+            </div>
+
+            <div>
+                <label>Appointment Time</label>
+                <input type="time" name="appointment_time" required>
+            </div>
+
+            <div>
+    <label>Appointment Status</label>
+    <input type="text" value="Scheduled" readonly>
+</div>
+
+            <div>
+                <label>Reason</label>
+                <input type="text" name="reason"
+                       placeholder="Enter appointment reason">
+            </div>
+
+            <div class="full-width">
+                <button type="submit" class="primary-btn">
+                    Add Appointment
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="appointment-section">
+        <h2>Appointment Records</h2>
+
+        <form method="GET" class="search-form">
+            <input type="text" name="search"
+                   value="{{ search }}"
+                   placeholder="Search by ID, patient, doctor or status">
+            <button type="submit" class="primary-btn">Search</button>
+            <a href="{{ url_for('appointment_management') }}">Clear</a>
+        </form>
+
+        <div class="table-wrapper">
+            <table class="appointment-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.appointment_id }}</td>
+                        <td>
+                            {{ appointment.patient_first_name }}
+                            {{ appointment.patient_last_name }}
+                        </td>
+                        <td>
+                            Dr. {{ appointment.doctor_first_name }}
+                            {{ appointment.doctor_last_name }}
+                        </td>
+                        <td>{{ appointment.appointment_date }}</td>
+                        <td>{{ appointment.appointment_time }}</td>
+                        <td>{{ appointment.reason or '-' }}</td>
+                        
+<td>
+    {% if appointment.status == 'Scheduled' %}
+        <span class="status">Scheduled</span>
+    {% elif appointment.status == 'Completed' %}
+        <span class="status">Completed</span>
+    {% else %}
+        <span class="status">Cancelled</span>
+    {% endif %}
+</td>
+
+<td>
+    {% if appointment.status == 'Scheduled' %}
+
+        <a href="{{ url_for('edit_appointment',
+            appointment_id=appointment.appointment_id) }}"
+           style="background:#176b87; color:white;
+                  padding:7px 12px; border-radius:5px;
+                  text-decoration:none;">
+            Edit
+        </a>
+
+        <form method="POST"
+              action="{{ url_for('cancel_appointment',
+              appointment_id=appointment.appointment_id) }}"
+              style="display:inline;"
+              onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+
+            <button type="submit"
+                    style="background:#dc3545; color:white;
+                           border:none; padding:7px 12px;
+                           border-radius:5px; cursor:pointer;">
+                Cancel
+            </button>
+        </form>
+
+    {% elif appointment.status == 'Completed' %}
+
+        <span style="color:green; font-weight:bold;">
+            Completed
+        </span>
+
+    {% else %}
+
+        <span style="color:#dc3545; font-weight:bold;">
+            Cancelled
+        </span>
+
+    {% endif %}
+</td>
+
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="8">No appointment records found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <p>
+        <a href="{{ url_for('admin_dashboard') }}">← Back to Admin Dashboard</a>
+    </p>
+
+</div>
+
+</body>
+</html>

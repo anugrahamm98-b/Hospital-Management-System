@@ -1,0 +1,1107 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f5f9fc;
+    color: #26394d;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    width: 100%;
+    min-height: 85px;
+    background: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.06);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    background: #087f9c;
+    color: white;
+    font-size: 27px;
+    padding: 10px 14px;
+    border-radius: 12px;
+}
+
+.logo h2 {
+    color: #123c69;
+    font-size: 24px;
+}
+
+.logo small {
+    color: #718096;
+    font-size: 11px;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 30px;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #42566b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.navbar nav a:hover {
+    color: #087f9c;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 510px;
+    padding: 65px 7%;
+    background: linear-gradient(120deg, #e7f5fa, #f5faff);
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.welcome-tag {
+    color: #087f9c;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 4vw, 53px);
+    line-height: 1.2;
+    color: #123c69;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #087f9c;
+}
+
+.hero-content > p {
+    color: #61758a;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background: #087f9c;
+    color: white;
+    padding: 15px 25px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #123c69;
+    transform: translateY(-2px);
+}
+
+.hero-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
+    color: #426176;
+    font-size: 12px;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(18,60,105,0.15);
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading > span {
+    color: #087f9c;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #123c69;
+    margin: 13px 0;
+}
+
+.section-heading p {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ABOUT SECTION */
+
+.about {
+    padding: 75px 7%;
+    background: white;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature {
+    text-align: center;
+    padding: 30px 20px;
+    border: 1px solid #e6eef4;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+}
+
+.feature-icon {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.feature h3 {
+    color: #123c69;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* LOGIN PORTALS */
+
+.portals {
+    padding: 80px 7%;
+    background: #f5f9fc;
+}
+
+.portal-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.portal-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+    transition: 0.3s;
+}
+
+.portal-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.12);
+}
+
+.portal-image {
+    height: 220px;
+    overflow: hidden;
+}
+
+.portal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.portal-card:hover .portal-image img {
+    transform: scale(1.06);
+}
+
+.portal-content {
+    padding: 27px;
+}
+
+.role-label {
+    color: #087f9c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.portal-content h3 {
+    color: #123c69;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.portal-content p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+    min-height: 76px;
+    margin-bottom: 22px;
+}
+
+.portal-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    background: #087f9c;
+    color: white;
+    padding: 13px;
+    border-radius: 7px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.portal-btn:hover {
+    background: #123c69;
+}
+
+
+/* FOOTER */
+
+footer {
+    background: #123c69;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.footer-logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-logo span {
+    color: #70d6e8;
+}
+
+footer p {
+    color: #d2e1ec;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.copyright {
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image img {
+        height: 300px;
+    }
+
+    .portal-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .portal-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 45px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+}
+
+
+/* ADMIN LOGIN PAGE */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: #eaf3f8;
+}
+
+.login-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    max-width: 950px;
+    min-height: 570px;
+    background: white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+}
+
+.login-image {
+    position: relative;
+    min-height: 570px;
+}
+
+.login-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        transparent,
+        rgba(10, 43, 75, 0.85)
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 40px;
+    color: white;
+}
+
+.image-overlay h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.image-overlay p {
+    line-height: 1.7;
+}
+
+.login-form-section {
+    padding: 45px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.back-link {
+    color: #087f9c;
+    text-decoration: none;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+.login-icon {
+    background: #e5f5f8;
+    color: #087f9c;
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.login-form-section h1 {
+    color: #123c69;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.login-description {
+    color: #718096;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.login-form-section label {
+    display: block;
+    margin-bottom: 9px;
+    color: #34495e;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login-form-section input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d7e1e9;
+    border-radius: 7px;
+    margin-bottom: 22px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-form-section input:focus {
+    border-color: #087f9c;
+}
+
+.login-submit {
+    width: 100%;
+    background: #087f9c;
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.login-submit:hover {
+    background: #123c69;
+}
+
+.login-footer {
+    color: #8a9aaa;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 30px;
+}
+
+@media (max-width: 700px) {
+    .login-container {
+        grid-template-columns: 1fr;
+    }
+
+    .login-image {
+        min-height: 230px;
+    }
+
+    .login-form-section {
+        padding: 30px 25px;
+    }
+}
+.joining-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.joining-date-field label {
+    color: #123b66;
+    font-weight: bold;
+}
+
+.joining-date-field small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* =========================================
+   CAREPLUS HOSPITAL - PATIENT AUTHENTICATION
+========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 16px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #e8f2ff, #e8f8f5);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px 35px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 18px;
+    text-align: center;
+    box-shadow: 0 12px 40px rgba(24, 65, 100, 0.13);
+}
+
+.auth-logo {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: #087f8c;
+    color: white;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 62px;
+}
+
+.auth-card h1 {
+    margin: 0;
+    color: #123b58;
+    font-size: 27px;
+}
+
+.auth-subtitle {
+    margin: 5px 0 28px;
+    color: #087f8c;
+    font-weight: 600;
+}
+
+.auth-heading h2 {
+    margin-bottom: 7px;
+    color: #203b50;
+    font-size: 23px;
+}
+
+.auth-heading p {
+    margin-bottom: 25px;
+    color: #718096;
+    font-size: 14px;
+}
+
+.auth-field {
+    margin-bottom: 19px;
+    text-align: left;
+}
+
+.auth-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34495e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.auth-field input {
+    width: 100%;
+    height: 47px;
+    padding: 0 13px;
+    box-sizing: border-box;
+    border: 1px solid #d6e0e8;
+    border-radius: 8px;
+    background: #f9fbfd;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-field input:focus {
+    border-color: #087f8c;
+    box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.10);
+}
+
+.auth-button {
+    width: 100%;
+    height: 49px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #087f8c;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.auth-button:hover {
+    background: #066571;
+}
+
+.auth-register {
+    margin-top: 24px;
+    color: #667788;
+    font-size: 14px;
+}
+
+.auth-register a {
+    color: #087f8c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-register a:hover,
+.auth-home:hover {
+    text-decoration: underline;
+}
+
+.auth-home {
+    display: inline-block;
+    margin-top: 12px;
+    color: #087f8c;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.auth-footer {
+    margin-top: 27px;
+    padding-top: 17px;
+    border-top: 1px solid #edf1f5;
+    color: #8493a0;
+    font-size: 12px;
+}
+
+.auth-message {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.auth-message.error {
+    background: #fff0f0;
+    color: #c0392b;
+}
+
+.auth-message.success {
+    background: #eaf8ef;
+    color: #21834a;
+}
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 30px 22px;
+    }
+}
+.portal-card {
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.portal-card h3 {
+    color: #123b58;
+    margin-bottom: 12px;
+}
+
+.portal-card p {
+    color: #667788;
+    line-height: 1.6;
+}
+
+.portal-button {
+    display: block;
+    padding: 12px;
+    margin-top: 18px;
+    border-radius: 7px;
+    background: #087f8c;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.portal-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #087f8c;
+    text-decoration: none;
+}
+.patient-register-link {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.patient-register-link a {
+    color: #087f8c;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.patient-register-link a:hover {
+    text-decoration: underline;
+}
+/* PATIENT REGISTRATION PAGE */
+
+.patient-register-card {
+    max-width: 560px;
+    text-align: left;
+}
+
+.patient-register-card .auth-logo,
+.patient-register-card > h1,
+.patient-register-card > .auth-subtitle,
+.patient-register-card .auth-heading {
+    text-align: center;
+}
+
+.patient-register-card .auth-logo {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.patient-register-card .auth-heading {
+    margin-top: 25px;
+}
+
+.patient-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.patient-register-card .auth-field {
+    margin-bottom: 16px;
+}
+
+.patient-register-card .auth-field input {
+    height: 45px;
+}
+
+.patient-register-card .auth-button {
+    margin-top: 5px;
+}
+
+@media (max-width: 500px) {
+    .patient-form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .patient-register-card {
+        padding: 28px 20px;
+    }
+}
+/* =================================
+   PATIENT DASHBOARD - CAREPLUS
+================================= */
+
+.patient-dashboard {
+    margin: 0;
+    min-height: 100vh;
+    background: #f3f7fc;
+    color: #26364a;
+    font-family: Arial, sans-serif;
+}
+
+.patient-header {
+    min-height: 75px;
+    background: #ffffff;
+    padding: 12px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.patient-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #e1f3f4;
+    color: #078b91;
+    display: grid;
+    place-items: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.patient-brand h2 {
+    margin: 0;
+    color: #123b5d;
+    font-size: 21px;
+}
+
+.patient-brand small {
+    color: #718096;
+}
+
+.patient-logout {
+    background: #e74c4c;
+    color: white;
+    text-decoration: none;
+    padding: 11px 23px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.patient-logout:hover {
+    background: #c93636;
+}
+
+.patient-main {
+    width: 88%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+.patient-welcome {
+    background: linear-gradient(120deg, #087f8c, #145b91);
+    color: white;
+    padding: 35px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 22px rgba(8,127,140,0.15);
+}
+
+.patient-welcome h1 {
+    margin: 8px 0;
+    font-size: 32px;
+}
+
+.patient-welcome p {
+    margin-bottom: 0;
+    color: #e1f5f7;
+}
+
+.welcome-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+.welcome-icon {
+    font-size: 75px;
+    opacity: 0.8;
+}
+
+.patient-section {
+    margin-top: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 15px;
+}
+
+.section-heading h2 {
+    margin: 0 0 6px;
+    color: #173d5c;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #8492a6;
+    font-size: 14px;
+}
+
+.profile-tag,
+.appointment-count {
+    background: #e1f3f4;
+    color: #087f8c;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.patient-profile-card {
+    background: white;
+    border-radius: 14px;
+    padding: 25px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+    flex-wrap: wrap;
+}
+
+.profile-avatar {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: #dff3f4;
+    color: #087f8c;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.profile-information {
+    min-width: 180px;
+}
+
+.profile-information h3 {
+    margin: 0 0 8px;
+    color: #173d5c;
+}
+
+.profile-information p {
+    margin: 0;
+    color: #8492a6;
+    font-size: 13px;
+}
+
+.profile-details {
+    display: flex;
+    gap: 45px;
+    margin-left: auto;
+    flex-wrap: wrap;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.detail-item span {
+    color: #8492a6;
+    font-size: 13px;
+}
+
+.detail-item strong {
+    color: #34465b;
+    font-size: 14px;
+}
+
+.appointment-table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.patient-appointment-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+.patient-appointment-table th {
+    background: #eaf3f8;
+    color: #244b68;
+    padding: 16px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.patient-appointment-table td {
+    padding: 16px;
+    border-bottom: 1px solid #edf1f5;
+    font-size: 13px;
+}
+
+.patient-appointment-table tbody tr:hover {
+    background: #f7fbfd;
+}
+
+.appointment-status {
+    display: inline-block;
+    background: #e1f3e9;
+    color: #23824c;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+.no-appointments {
+    text-align: center;
+    background: white;
+    border-radius: 14px;
+    padding: 45px 20px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.empty-icon {
+    font-size: 40px;
+    color: #078b91;
+}
+
+.no-appointments h3 {
+    color: #244b68;
+}
+
+.no-appointments p {
+    color: #8492a6;
+}
+
+.patient-footer {
+    text-align: center;
+    padding: 30px 10px;
+    color: #8997a8;
+    font-size: 13px;
+}
+
+@media (max-width: 700px) {
+    .patient-main {
+        width: 92%;
+        margin-top: 20px;
+    }
+
+    .patient-welcome {
+        padding: 25px;
+    }
+
+    .patient-welcome h1 {
+        font-size: 24px;
+    }
+
+    .welcome-icon {
+        font-size: 45px;
+    }
+
+    .profile-details {
+        width: 100%;
+        margin-left: 0;
+        gap: 20px;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

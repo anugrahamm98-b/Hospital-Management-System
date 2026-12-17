@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor | CarePlus Hospital</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f6fb;
+            padding: 30px 15px;
+            color: #263449;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            background: #123b62;
+            color: white;
+            padding: 25px;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .header h1 {
+            margin-bottom: 8px;
+        }
+
+        .header a {
+            color: white;
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd6e0;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #168bba;
+            border-color: transparent;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button, .cancel {
+            padding: 12px 22px;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button {
+            background: #168bba;
+            color: white;
+        }
+
+        button:hover {
+            background: #106d94;
+        }
+
+        .cancel {
+            background: #e8edf3;
+            color: #263449;
+        }
+
+        .message {
+            background: #ffe7e7;
+            color: #a32626;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>CarePlus Hospital</h1>
+        <p>Update Doctor Information</p>
+        <a href="{{ url_for('doctor_management') }}">← Back to Doctor Management</a>
+    </div>
+
+    <div class="form-card">
+
+        <h2 style="margin-bottom: 22px; color: #123b62;">
+            Edit Doctor Details
+        </h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST"
+              action="{{ url_for('edit_doctor', doctor_id=doctor.doctor_id) }}">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Doctor ID</label>
+                    <input type="text" value="{{ doctor.doctor_id }}" disabled>
+                </div>
+
+                <div>
+                    <label>First Name *</label>
+                    <input type="text" name="first_name"
+                           value="{{ doctor.first_name }}"
+                           maxlength="50" required>
+                </div>
+
+                <div>
+                    <label>Last Name *</label>
+                    <input type="text" name="last_name"
+                           value="{{ doctor.last_name }}"
+                           maxlength="50" required>
+                </div>
+
+                <div>
+                    <label>Specialization *</label>
+                    <input type="text" name="specialization"
+                           value="{{ doctor.specialization }}"
+                           maxlength="100" required>
+                </div>
+
+                <div>
+                    <label>Phone Number</label>
+                    <input type="tel" name="phone"
+                           value="{{ doctor.phone or '' }}"
+                           maxlength="15">
+                </div>
+
+                <div>
+                    <label>Email Address</label>
+                    <input type="email" name="email"
+                           value="{{ doctor.email or '' }}"
+                           maxlength="100">
+                </div>
+
+                <div>
+                    <label>Department *</label>
+                    <select name="department_id" required>
+                        {% for department in departments %}
+                            <option value="{{ department.department_id }}"
+                                {% if department.department_id == doctor.department_id %}
+                                    selected
+                                {% endif %}>
+                                {{ department.department_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button type="submit">Update Doctor</button>
+
+                <a class="cancel"
+                   href="{{ url_for('doctor_management') }}">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
